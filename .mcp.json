@@ -2,7 +2,10 @@
   "mcpServers": {
     "sekrd": {
       "command": "npx",
-      "args": ["-y", "@sekrd/mcp-server"]
+      "args": ["-y", "@sekrd/mcp-server"],
+      "env": {
+        "SEKRD_API_KEY": "your_key_here"
+      }
     }
   }
 }

@@ -73,7 +73,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     {
       name: "scan_url",
       description:
-        "Run a full security scan on a URL. Returns score, verdict (SHIP/BLOCK), findings, and fix prompts. Usually 1–2 minutes.",
+        "Run a URL scan and wait until it finishes. Returns score, verdict (SHIP/BLOCK), findings, and fix prompts. Usually 1–2 minutes. Requires SEKRD_API_KEY.",
       inputSchema: {
         type: "object" as const,
         properties: {

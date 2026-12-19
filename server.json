@@ -19,7 +19,7 @@
       },
       "environmentVariables": [
         {
-          "description": "Optional Sekrd API key. Omit it for the free monthly allowance; set it for paid plans.",
+          "description": "Sekrd API key. Required for scanning: without it, POST /scan/url returns a Turnstile challenge this process cannot complete. Get a key at https://sekrd.com/dashboard/settings.",
           "isRequired": false,
           "format": "string",
           "isSecret": true,
