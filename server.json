@@ -20,7 +20,7 @@
       "environmentVariables": [
         {
           "description": "Sekrd API key. Required for scanning: without it, POST /scan/url returns a Turnstile challenge this process cannot complete. Get a key at https://sekrd.com/dashboard/settings.",
-          "isRequired": false,
+          "isRequired": true,
           "format": "string",
           "isSecret": true,
           "name": "SEKRD_API_KEY"
