@@ -1,6 +1,6 @@
 {
   "name": "@sekrd/mcp-server",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "mcpName": "io.github.sekrdcom/sekrd",
   "description": "MCP server for Sekrd — security scanning from AI IDEs",
   "license": "MIT",
@@ -21,6 +21,7 @@
   },
   "scripts": {
     "build": "tsc && node --input-type=module -e \"import { chmodSync } from 'node:fs'; chmodSync('dist/index.js', 0o755)\"",
+    "test": "npm run build && node --test test/*.test.mjs",
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
