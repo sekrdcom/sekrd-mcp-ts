@@ -2,7 +2,7 @@
 
 [![sekrdcom/sekrd-mcp-ts MCP server](https://glama.ai/mcp/servers/sekrdcom/sekrd-mcp-ts/badges/score.svg)](https://glama.ai/mcp/servers/sekrdcom/sekrd-mcp-ts)
 
-Sekrd is an MCP server that runs a security scan on a URL from Cursor, Claude Desktop, Claude Code, and other AI IDEs. It returns a score, a SHIP or BLOCK verdict, findings, and copy-paste fix prompts. The project homepage is [https://sekrd.com](https://sekrd.com). This listing is also on [Glama](https://glama.ai/mcp/servers/sekrdcom/sekrd-mcp-ts).
+Sekrd is an MCP server that runs a security scan on a URL from Cursor, Claude Desktop, Claude Code, and other AI IDEs. It returns a score, a SHIP or BLOCK verdict, findings, and copy-paste fix prompts. Run it locally with `npx @sekrd/mcp-server`, or connect by URL to the remote Streamable HTTP endpoint at `https://api.sekrd.com/mcp`. The project homepage is [https://sekrd.com](https://sekrd.com). This listing is also on [Glama](https://glama.ai/mcp/servers/sekrdcom/sekrd-mcp-ts).
 
 ## Install
 
@@ -64,6 +64,32 @@ Add to `claude_desktop_config.json`:
 ```bash
 claude mcp add sekrd -e SEKRD_API_KEY=your_key -- npx -y @sekrd/mcp-server
 ```
+
+## Connect by URL (Remote MCP)
+
+Connect to Sekrd's hosted Streamable HTTP MCP server at `https://api.sekrd.com/mcp`. Send your API key as `Authorization: Bearer <your-sekrd-api-key>`. Get a key at [sekrd.com/dashboard/settings](https://sekrd.com/dashboard/settings).
+
+### Claude (claude.ai / Desktop / mobile)
+
+Settings → Connectors → Add custom connector → URL `https://api.sekrd.com/mcp`, header `Authorization: Bearer <your-sekrd-api-key>`.
+
+### Cursor / Claude Code
+
+```json
+{
+  "mcpServers": {
+    "sekrd": {
+      "type": "http",
+      "url": "https://api.sekrd.com/mcp",
+      "headers": {
+        "Authorization": "Bearer <your-sekrd-api-key>"
+      }
+    }
+  }
+}
+```
+
+Cursor reads this from `.cursor/mcp.json`. Claude Code reads it from `.mcp.json` and needs `"type": "http"` on a URL entry.
 
 ## Tools
 

@@ -35,5 +35,21 @@
         }
       ]
     }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.sekrd.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Sekrd API key as a Bearer token: Bearer <your-sekrd-api-key>. Get a key at https://sekrd.com/dashboard/settings.",
+          "isRequired": true,
+          "format": "string",
+          "isSecret": true,
+          "placeholder": "Bearer <your-sekrd-api-key>"
+        }
+      ]
+    }
   ]
 }
